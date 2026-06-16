@@ -1,5 +1,9 @@
 # Riki Scorekeeper - GUI Version
 
+## Overview
+
+Riki is a standalone Tkinter GUI scorekeeper for the card game Riki (Rikiki). It supports up to 12 players, round-based or target-score games, and automatic dealer rotation.
+
 ## How to Run
 
 ### On Windows:
@@ -22,36 +26,52 @@ py Riki.py
 
 ## Features
 
-✓ **Setup Screen**: Configure game settings before playing
-  - Set number of players (2-6)
-  - Enter custom player names
-  - Choose to track by rounds or target score
-  - Enable/disable special rules
+✓ **Player setup**
+  - Supports 2 to 12 players
+  - Scrollable player name entry list
+  - Custom player names
 
-✓ **Game Tracking**: Easy-to-use GUI for recording rounds
-  - Visual scoreboard showing all player scores
-  - Input forms for bets and tricks
-  - Automatic validation of round data
-  - Support for double one-card rounds
+✓ **Game length options**
+  - Track by rounds or by target score
+  - Configurable round count or target score value
 
-✓ **Game Rules**:
-  - Correct bet = 10 + bet amount points
-  - Incorrect bet = -(absolute difference) points
-  - Optional no-trump rule enforcement
-  - Optional double one-card round mode
+✓ **Round progression**
+  - Two-stage round entry: bet entry first, then trick entry
+  - Dealer auto-rotation after each round
+  - Optional dealer bet restriction enforcement
 
-✓ **Game Over Screen**: Shows final scores and winner(s)
+✓ **Card count progression for rounds mode**
+  - Automatically ascends from 1 card up to max cards
+  - Then descends from max cards back to 1 card
+  - Supports optional two one-card rounds at the start/end of the cycle
+
+✓ **Scoring rules**
+  - Exact bet: +10 points plus 2×bet
+  - Incorrect bet: -2 points per difference from actual tricks
+  - Validates total bets and total tricks each round
+
+✓ **Persistent scoreboard**
+  - Two-column UI with controls on the left and live scores on the right
+  - Final game screen shows sorted final scores and winner(s)
+  - Confetti celebration shown when the game ends
+
+## Rules and Validation
+
+- Total bets cannot equal the number of cards in that round when dealer restriction is enabled
+- Total tricks entered must equal the number of cards dealt for the round
+- If the game is tracked by rounds, it ends automatically after the ascending and descending card cycle completes
+- If the game is tracked by score, it ends when a player reaches the target score
 
 ## Requirements
 
-- Python 3.6+ (tkinter comes built-in with Python)
-- No additional packages needed!
+- Python 3.6+ (tkinter is included with standard Python installations)
+- No external dependencies
 
 ## Troubleshooting
 
-**"No module named 'tkinter'"**: Tkinter comes with Python, but on some Linux systems you need to install it separately:
+**"No module named 'tkinter'"**: On some systems, tkinter may need to be installed separately:
 ```bash
 sudo apt-get install python3-tk  # Ubuntu/Debian
 ```
 
-**Window is too small**: You can resize the window by dragging the edges.
+**App window layout**: Resize the window if needed; the UI is designed to adjust inside the main window.
