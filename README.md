@@ -10,11 +10,22 @@ Riki is a standalone Tkinter GUI scorekeeper for the card game Riki (Rikiki). It
 1. Open PowerShell or Command Prompt
 2. Navigate to the project folder:
    ```powershell
-   cd "c:\Users\zalan\Documents\Projects"
+   cd "<path-to-cloned-repository>"
    ```
 3. Run the app with Python:
    ```powershell
    python Riki.py
+   ```
+
+### On macOS or Linux:
+1. Open a terminal
+2. Navigate to the project folder:
+   ```bash
+   cd "<path-to-cloned-repository>"
+   ```
+3. Run the app with Python:
+   ```bash
+   python3 Riki.py
    ```
 
 ### If Python isn't recognized:
